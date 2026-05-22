@@ -1,0 +1,120 @@
+<div class="container pt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8" *ngIf="post; else loadingPost">
+      <h3 class="mb-3">{{ post.name }}</h3>
+      <hr />
+
+      <!-- Медиа контент -->
+      <div *ngIf="post.photo?.length > 0; else showVideo">
+        <img 
+          [src]="api + '/uploads/photo/' + post.photo" 
+          class="img-fluid rounded shadow-sm mb-4 w-100" 
+          alt="Post Image"
+        />
+      </div>
+
+      <ng-template #showVideo>
+        <div *ngIf="post.video?.length > 0">
+          <video 
+            [src]="api + '/uploads/video/' + post.video" 
+            preload="metadata" 
+            class="w-100 rounded shadow-sm mb-4"
+            controls
+          >
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </ng-template>
+
+      <!-- Описание -->
+      <div class="card-body mt-2">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="me-3">🔖 {{ post.name }}</span>
+      
+          <span class="me-3 cursor-pointer" (click)="toggleDescription()" style="cursor: pointer;">
+            👁️ {{ isDescriptionVisible ? 'Ascunde' : 'Afișează' }} descriere
+          </span>
+
+          <span class="me-3 cursor-pointer" (click)="addLike(post)" style="cursor: pointer;">
+            ❤️ {{ post.likes?.length || 0 }}
+          </span>
+
+          <span class="me-3 cursor-pointer" (click)="toggleForm(post)" style="cursor: pointer;">
+            💬 {{ post.commentsCount || post.comments?.length || 0 }}
+          </span>
+        </div>
+      
+        <div class="p-3 bg-light rounded mb-4" *ngIf="isDescriptionVisible">
+          {{ post.description }}
+        </div>
+      </div>
+
+      <!-- Секция Комментариев -->
+      <div *ngIf="post.isFormVisible" class="card mb-3 shadow-sm border-0 bg-white">
+        <div class="card-body">
+          
+          <!-- Форма -->
+          <div class="mb-4">
+            <app-comentary-form
+              [(value)]="commentarytext"
+              (submitForm)="handleSubmit()">
+            </app-comentary-form>
+          </div>
+
+          <!-- Список комментариев -->
+          <div *ngIf="activePostId === post._id">
+            <div *ngFor="let comment of comments" class="card mb-2 border-0 border-start border-primary border-3 bg-light">
+              <div class="card-body p-2">
+                <div class="d-flex justify-content-between">
+                  <small class="fw-bold text-primary">{{ comment.userComment?.name }}</small>
+                  <!-- Показываем кнопку удаления только автору или админу -->
+
+
+                <ng-container *ngIf="showRemove(comment)">
+          <small>
+            <a href="javascript:void(0)" 
+               (click)="remooveComment(comment)" 
+               class="text-danger text-decoration-none">
+              Removed
+            </a>
+          </small>
+        </ng-container>
+                 
+                </div>
+                <p class="mb-1 small">{{ comment.text }}</p>
+                <small class="text-muted" style="font-size: 0.75rem;">{{ comment.createdAt | date:'short' }}</small>
+              </div>
+            </div>
+
+            <!-- Пагинация -->
+            <div class="text-center mt-3">
+              <div *ngIf="loading" class="spinner-border spinner-border-sm text-primary mb-2"></div>
+              
+              <button *ngIf="hasMore && !loading && comments.length > 0" 
+                      (click)="loadNextPortion(post)" 
+                      class="btn btn-outline-primary btn-sm w-100">
+                Încarcă mai multe...
+              </button>
+       
+              <p *ngIf="!hasMore && comments.length > 0" class="small text-muted mt-2">
+                Ai văzut toate comentariile.
+              </p>
+            </div>
+          </div>
+  
+
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Заглушка пока пост грузится -->
+    <ng-template #loadingPost>
+      <div class="text-center p-5">
+        <div class="spinner-border text-primary"></div>
+        <p>Se încarcă postarea...</p>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

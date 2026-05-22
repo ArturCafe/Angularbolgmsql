@@ -1,0 +1,120 @@
+<div class="container-fluid p-3 dashboard">
+    <!-- Row principal -->
+    <div class="row">
+  
+      <!-- Sidebar toggle (pe mobil) -->
+      <div class="col-12 d-md-none text-end mb-2">
+  <button class="btn btn-outline-secondary" (click)="toggleSidebar()">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+
+
+      <!-- Sidebar (ascuns pe mobil dacă isSidebarVisible = false) -->
+      <div style="margin-top: 50px"
+        class="col-md-3"
+        [ngClass]="{ 'd-none d-md-block': !isSidebarVisible && isMobile }"
+      >
+       
+      </div>
+  
+      <!-- Content principal -->
+      <div class="col-md-9"  style="margin-top: 150px" >
+        <h1 class="text-center">Admin Postt</h1>
+      <div class="d-flex flex-wrap justify-content-center">
+          <div class="container pt-5">
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+
+                 <div *ngIf="modalType === 'name'" class="modal-body" >
+                   <input type="text" class="form-control" 
+                       [(ngModel)]="tempValue">
+                   </div>
+
+                <h3 class="mb-3">{{post?.name}} </h3>
+
+                <hr />
+               <button class="btn btn-outline-primary btn-sm" 
+               (click)="openModal('name')">Edit Titlu</button>
+                
+ <div *ngIf="post && post.photo && post.photo.length > 0; else showVideo">
+          
+  <img
+    [src]="api + '/uploads/photo/' + post.photo[0]"
+    class="img-fluid rounded shadow-sm mb-4"
+    [alt]="post.name"
+  />
+    <button class="btn btn-outline-primary btn-sm" 
+    (click)="openModal('media')">Edit Foto</button>
+
+      <div *ngIf="modalType === 'media'" class="modal-body"  >
+          <input type="file" class="form-control" (change)="onFileChange($event)" accept="image/*,video/*">
+      </div>
+</div>
+
+<button class="btn btn-outline-primary btn-sm" 
+(click)="openModal('description')">Edit Descriere</button>
+          
+                <ng-template #showVideo>
+                  <div *ngIf="post?.video?.length > 0">
+                    <video
+                      [src]="`${api}/uploads/video/${post.video[0]}`"
+                      preload="auto"
+                      class="w-100 rounded shadow-sm mb-4"
+                      controls
+                      >
+                      Your browser does not support the video tag.
+                    </video>
+                  
+          
+  
+   
+      <div *ngIf="modalType === 'media'" class="modal-body"  >
+          <input type="file" class="form-control" (change)="onFileChange($event)" accept="image/*,video/*">
+      </div>
+
+
+                      <button class="btn btn-outline-primary btn-sm" 
+                      (click)="openModal('media')">Edit Video</button>
+                  </div>
+
+                            
+       
+                </ng-template>
+          
+                <p class="lead"> {{post?.email }}gg </p>
+                <div class="card-body mt-2">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="me-3 like-button">🔖 Titlu  post.name </span>
+                
+               
+                    <span class="me-3 like-button"  >
+                     
+                    </span>
+                  </div>
+                
+                  <div class="modal-footer border-0">
+        <button class="btn btn-light" (click)="closeModal()">Anulează</button>
+        <button class="btn btn-primary" (click)="handleUpdatePost()">Salvează</button>
+      </div>
+
+                 
+                 
+                </div>
+              
+          
+             
+          
+      
+            </div>
+          </div>
+          
+           
+          
+        </div>
+      </div>
+  
+
+    </div>
+  
+</div>

@@ -1,0 +1,81 @@
+<div class="container-fluid m-3 p-3">
+    <div class="row">
+      <div class="col-md-3">
+        <app-admin-sideboard></app-admin-sideboard>
+      </div>
+  
+      <div class="col-md-9"  >
+        
+ 
+        <form  [formGroup]="profileForm"  (ngSubmit)="handleUpdate()"
+        class="m-1 w-75">
+          <!-- Alert Messages & Spinner (fără modificări) -->
+          <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+          <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+          <div *ngIf="isLoading" class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+  
+          <!-- 🥑 AVATAR UPLOAD (Secțiune optimizată) 🥑 -->
+          <!-- Avatar Preview -->
+<div class="mb-4 text-center" style="margin-top: 150px;"> 
+  
+  <div *ngIf="avatarPreviewUrl; else noAvatar">
+    <img
+      [src]="avatarPreviewUrl"
+      class="rounded-circle mb-2"
+      style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #ddd;"
+      (error)="handleImgError($event)"
+    />
+  </div>
+
+  <ng-template #noAvatar>
+    <div class="no-avatar-placeholder mb-2">
+       <img src="assets/noPosts.jpeg" class="rounded-circle" style="width: 150px; height: 150px;">
+       <p class="text-muted">No avatar uploaded</p>
+    </div>
+  </ng-template>
+
+  <input id="avatarInput" type="file" accept="image/*" (change)="onFileChange($event)" hidden />
+
+  <!-- Динамическая кнопка -->
+  <label class="btn mt-2" [ngClass]="avatarPreviewUrl ? 'btn-outline-secondary' : 'btn-primary'" for="avatarInput">
+    {{ avatarPreviewUrl ? 'Schimbă Avatarul' : 'Upload Avatar' }}
+  </label>
+</div>
+
+          <!-- --------------------------------------- -->
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" formControlName="name" />
+          </div>
+  
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" formControlName="email" />
+          </div>
+  
+          <!-- Phone -->
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-control" formControlName="phone" />
+          </div>
+  
+          <!-- Address -->
+          <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" formControlName="address" />
+          </div>
+  
+          <!-- Submit -->
+          <button class="btn btn-primary" type="submit" [disabled]="profileForm.invalid || isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            Update Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>

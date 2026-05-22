@@ -1,0 +1,79 @@
+
+
+<div class="container-fluid p-3 dashboard">
+  <div class="row">
+    <!-- Кнопка мобильного меню -->
+    <div class="col-12 d-md-none text-end mb-2">
+      <button class="btn btn-outline-secondary" (click)="toggleSidebar()">
+        <i class="fa" [ngClass]="isSidebarVisible ? 'fa-times' : 'fa-bars'"></i>
+      </button>
+    </div>
+
+    <!-- Сайдбар -->
+    <div style="margin-top: 50px"
+      class="col-md-3"
+      [ngClass]="{ 'd-none d-md-block': !isSidebarVisible && isMobile }">
+      <app-admin-sideboard></app-admin-sideboard>
+    </div>
+
+    <!-- Контент -->
+    <div class="col-12 col-md-9" [class.offset-md-3]="isMobile && isSidebarVisible">
+      <div class="card shadow p-4" style="margin-top: 50px;">
+        <h4 class="mb-3">Create Post</h4>
+
+        <!-- Выбор категории с проверкой загрузки -->
+        <div class="mb-3">
+          <select *ngIf="categories.length > 0; else loadingCats" class="form-select" [(ngModel)]="category">
+            <option value="" disabled selected>Click to select category</option>
+            <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+          </select>
+          
+          <ng-template #loadingCats>
+            <select class="form-select" disabled>
+              <option>Loading categories...</option>
+            </select>
+          </ng-template>
+        </div>
+
+        <!-- Загрузка файлов -->
+        <div class="mb-3">
+          <input
+            type="file"
+            class="form-control"
+            (change)="onFileChange($event)"
+            multiple
+            accept=".jpg, .png, .mp4"
+          />
+          <small class="text-muted" *ngIf="photo">Selected: {{ photo.length }} file(s)</small>
+        </div>
+
+        <!-- Поля текста -->
+        <div class="mb-3">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="name"
+            placeholder="Write a name"
+          />
+        </div>
+
+        <div class="mb-3">
+          <textarea
+            class="form-control"
+            rows="4"
+            [(ngModel)]="description"
+            placeholder="Write a description"
+          ></textarea>
+        </div>
+
+        <!-- Кнопка действия -->
+        <div class="text-end">
+          <button class="btn btn-primary" (click)="createPost()" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ loading ? 'Creating...' : 'CREATE POST' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> <!-- Не забудьте закрыть основной контейнер -->

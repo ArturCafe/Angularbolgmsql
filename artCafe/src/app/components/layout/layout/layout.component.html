@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg custom-bg fixed-top">
+  <div class="container-fluid">
+    <button 
+      class="navbar-toggler" 
+      type="button"
+      (click)="toggleSidebar()" 
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent"> 
+      
+      <a routerLink="/" class="navbar-brand">Home</a>
+      
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0"> 
+
+        <ng-container  *ngIf="!authServ.isAuthenticated()">
+          <li class="nav-item">
+            <a routerLink="/register" class="nav-link">Register</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/login" class="nav-link">Login</a>
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="authServ.isAuthenticated()">
+          
+         <li class="nav-item">
+          
+          <span class="navbar-brand" *ngIf="user">{{ user.name }}</span>
+
+        </li>
+    
+    <li class="nav-item" *ngIf="isAdmin" > 
+        <a routerLink="/admin/dashboard" class="navbar-brand">Dashboard</a>
+    </li>
+
+    <li class="nav-item">
+        <span (click)="handleLogout()" class="navbar-brand">Logout</span> 
+    </li>
+
+       </ng-container>
+ 
+      </ul>
+      </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<app-footer></app-footer>
+

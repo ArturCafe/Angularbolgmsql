@@ -1,0 +1,40 @@
+# --- Зависимости и пакеты ---
+node_modules/
+/dist/
+/.angular/
+
+# --- Локальные переменные окружения (Секреты) ---
+.env
+.env.local
+.env.*.local
+
+# --- Логи и отчеты ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# --- Docker ---
+.dockerignore
+# Игнорируем локальные данные базы, если вы будете запускать MongoDB локально
+/data/db/
+
+# --- Операционная система и IDE ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Специфичное для Angular ---
+.history/
+.pnp/
+.pnp.js
+
